@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "freeze_id": "spsdl-v3.1-freeze",
+  "frozen_at": "2026-12-16T13:37:00+08:00",
+  "branch": "worktree-spsdl-benchmark",
+  "algorithm_commit": "535f97f9f88cd0caeba6742be538f79a95f6774a",
+  "docs_commit": "6718a5f",
+  "status": "FROZEN_FOR_STRICT_VERIFICATION",
+  "policy": {
+    "math_changes_allowed": false,
+    "main_and_official_sadl_untouched": true,
+    "allowed_benchmark_variants": [
+      "official",
+      "spsdl_v23",
+      "spsdl_v31"
+    ],
+    "archived_deprecated_variants": [
+      "spsdl_v10",
+      "spsdl_v21",
+      "spsdl_v22",
+      "spsdl_v23_st",
+      "spsdl_v30"
+    ],
+    "unfreeze_triggers": [
+      "L4_real_frozen_tworoom_pusht_audit_completed",
+      "L5_upstream_zju3dv_sadl_gpu_smoke_completed",
+      "G2_G3_G5_multiseed_real_results_reveal_systematic_bottleneck"
+    ]
+  },
+  "locked_hyperparameters": {
+    "snr": 9.0,
+    "demand_alpha": 0.5,
+    "log_tau": 0.003,
+    "tr_log_tau": 0.08,
+    "whiten_alpha_min": 0.10,
+    "ridge_floor": 0.01,
+    "use_transmission": true,
+    "differentiable_transmission": true,
+    "ln_demand_corr": true,
+    "pred_weight_pure_swap": 0.0,
+    "robust_outlier_cap_default": 0.0,
+    "robust_outlier_cap_ln_outlier": 6.0
+  },
+  "sha256": {
+    "src/platonic_jepa/losses/spsdl.py": "0a9d1a05d17fe1767229c85b85787f338fd6ff203946e4b226e9c87ca66b48ff",
+    "scripts/sadl_upstream_plugin.py": "b8eb476c17d5a43f14e16f772d12cb89ec71b60dc4fd048cb9036590fc02c1b4",
+    "tests/test_spsdl.py": "77f338e103f2b4cdef3a54b945087e5b9ad5425f8348b72eec61584e87195a1a",
+    "tests/test_sadl_upstream_plugin.py": "350bb187f07da49db46d63ed5d28ecc83d9666a76af7eb5a405edce5bce959ea",
+    "src/platonic_jepa/_sadl/regularizers.py": "bd39bc1dc872d71d1698fadffc6fa1409357d6f8e5deec20970ef71f21700a7e",
+    "src/platonic_jepa/losses/sadl.py": "71a783b1819e9baeb845ecf88d7acbc9b67df69bbbf21b019333eb3a30cea739"
+  },
+  "verified_local_gates": {
+    "L1_math_and_gradcheck": {
+      "passed": true,
+      "primal_dual_val_err": 5.55e-17,
+      "primal_dual_grad_err": 2.24e-16,
+      "fp64_gradcheck_primal_and_dual": true,
+      "scale_and_rotation_invariance_err": 0.0,
+      "radial_norm_drift": 9.71e-17,
+      "pytest_passed": 45,
+      "pytest_skipped_cuda": 4
+    },
+    "L2_g1_controlled_3seed": {
+      "passed": true,
+      "seeds": [3072, 3073, 3074],
+      "standard_n2048_d192_paired_r2": 0.9066,
+      "standard_n2048_d192_shift_r2": 0.4082,
+      "standard_n2048_d192_gap": 0.4984,
+      "official_paired_r2": 0.8218,
+      "official_shift_r2": 0.4731,
+      "official_gap": 0.3486,
+      "highdim_n256_d192_paired_r2": 0.4516,
+      "highdim_n256_d192_gap": 0.0433,
+      "online_n128_d96_r2": 0.9409,
+      "online_n128_d96_official_r2": -1.2397
+    },
+    "L3_synthetic_frozen_anisotropic": {
+      "passed": true,
+      "paired_norm_vs_plain": 1.0,
+      "paired_cos_vs_plain": 1.0,
+      "shift_norm_vs_official": 0.2,
+      "z48_detected": true,
+      "ln_100x_k_tr": 0.43
+    },
+    "L4_real_tworoom_pusht_64batch_audit": {
+      "passed": null,
+      "status": "PENDING_EXTERNAL_AUDIT"
+    },
+    "L5_upstream_gpu_smoke": {
+      "passed": null,
+      "status": "PENDING_H200"
+    },
+    "L6_multiseed_end_to_end_benchmark": {
+      "passed": null,
+      "status": "IN_PROGRESS_H200"
+    }
+  }
+}

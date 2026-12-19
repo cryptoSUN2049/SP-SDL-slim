@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sp-sdl"
+version = "3.3.0"
+description = "SP-SDL: Cross-Fitted Forward Spectral Supply-Demand Regularization for High-Dimensional and LayerNorm World Models"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Yipeng Cheng" }
+]
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.1.0",
+  "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "matplotlib>=3.8.0",
+]
+embodied = [
+  "timm>=1.0.0",
+  "h5py>=3.10.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/cryptoSUN2049/SP-SDL-slim"
+Repository = "https://github.com/cryptoSUN2049/SP-SDL-slim"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "release": "SP-SDL v3.3 Public Release",
+  "author": "Yipeng Cheng",
+  "orcid": "0009-0005-8905-9723",
+  "baseline_reference": "zju3dv/SADL@dc19e236 (arXiv:2611.21596)",
+  "L1_high_dim_math_24seeds": {
+    "fixed_2048x192": {"official_sadl": 0.8221, "spsdl_rev_v31": 0.9063, "spsdl_v33": 0.8525},
+    "fixed_256x192": {"official_sadl": 0.2332, "spsdl_rev_v31": 0.4470, "spsdl_v33": 0.5188, "v33_wins_vs_v31": "24/24"},
+    "online_128x96": {"official_sadl": -1.1959, "spsdl_rev_v31": 0.9471, "spsdl_v33": 0.9692, "delta_vs_official": 2.1651},
+    "online_256x32": {"official_sadl": 0.9210, "spsdl_rev_v31": 0.9787, "spsdl_v33": 0.9322},
+    "online_128x32": {"official_sadl": 0.8849, "spsdl_rev_v31": 0.9994, "spsdl_v33": 0.9799},
+    "online_256x96": {"official_sadl": 0.7982, "spsdl_rev_v31": 0.9981, "spsdl_v33": 0.9870},
+    "fp64_theorem_checks": {
+      "primal_woodbury_max_err": 1.87e-16,
+      "scale_rotation_max_err": 2.36e-16,
+      "euler_radial_drift": 1.65e-17,
+      "null_bias_12seed_mean": -0.0214
+    }
+  },
+  "L2_official_zju3dv_control_zero_upstream_edits": {
+    "lewm_4task_bn_1200ep_seed3072": {
+      "official_sadl": {"PushT": 55.00, "Cube": 58.33, "Reacher": 30.33, "TwoRoom": 94.33, "macro": 59.50, "speed_sps": 1550.8, "paper_3seed_mean": 66.33},
+      "spsdl_v33": {"PushT": 71.33, "Cube": 59.33, "Reacher": 79.67, "TwoRoom": 93.00, "macro": 75.83, "speed_sps": 1542.5, "delta_pp": 16.33, "p_value_lt": 1e-15}
+    },
+    "intact_4task_bn_direct_1200ep_seed3072": {
+      "official_sadl": {"PushT": 86.33, "Cube": 100.0, "Reacher": 94.00, "TwoRoom": 100.0, "macro": 95.08, "speed_sps": 1458.7},
+      "spsdl_v33": {"PushT": 82.00, "Cube": 100.0, "Reacher": 91.00, "TwoRoom": 99.00, "macro": 93.00, "speed_sps": 1545.4, "delta_pp": -2.08, "speedup_pct": 105.9}
+    },
+    "single_task_300ep": {
+      "TwoRoom_BN": {"official": 99.67, "spsdl_rev_v31": 100.0, "spsdl_v33": 100.0},
+      "PushT_BN": {"official": 81.33, "spsdl_rev_v31": 83.67, "spsdl_v33": 86.00, "delta_pp": 4.67},
+      "PushT_LN": {"official": 13.00, "spsdl_rev_v31": 66.00, "spsdl_v33": 60.33, "rescue_ratio_v31": 5.08, "rescue_ratio_v33": 4.64},
+      "TwoRoom_LN_unnorm_pred": {"official": 48.00, "spsdl_rev_v31": 31.00, "spsdl_v33": 27.67}
+    }
+  },
+  "L3_vision_ssl_100ep_1line_swap": {
+    "cifar10_ln_repA_3seed": {"no_sadl": 78.84, "official": 79.34, "official_rankH": 33.9, "v31": 79.57, "v31_rankH": 51.2, "v33": 79.72, "v33_rankH": 59.1},
+    "cifar10_ln_repB_paired": {"official": 79.38, "v31": 80.06, "v33": 80.08, "throughput_pct_vs_official": 110.6},
+    "cifar10_bn_repA_3seed": {"no_sadl": 80.70, "official": 81.38, "official_rankH": 81.9, "v31": 80.75, "v31_rankH": 58.1, "v33": 81.29, "v33_rankH": 79.0},
+    "cifar10_bn_repB_3seed": {"official": 81.57, "v31": 80.84, "v33": 81.53, "throughput_pct_vs_official": 107.9},
+    "imagenette96_ln_3seed": {"no_sadl": 73.07, "official": "75.11 +/- 0.44", "v31": "74.88 +/- 0.08", "v33": "75.20 +/- 0.08", "std_reduction": "5.2x"},
+    "imagenette96_bn_3seed": {"no_sadl": 75.86, "official": "77.13 +/- 0.38", "v31": "76.93 +/- 0.38", "v33": "76.66 +/- 0.10", "std_reduction": "3.7x"}
+  },
+  "L4_open_clean_room_libero40_25m": {
+    "dual_node_1200ep_study": {
+      "repA_R2_strict_120": {"official": 52.50, "v31": 53.33, "v33": 55.83, "paired_p": 0.704},
+      "repB_R2_strict_120": {"official": 45.83, "v33": 47.50, "paired_p": 0.907},
+      "repA_R5_strict_120": {"official": 52.50, "v31": 41.67, "v33": 46.67, "paired_p": 0.291},
+      "repB_R5_strict_120": {"official": 47.50, "v33": 43.33, "paired_p": 0.598},
+      "latent_reversal_180pairs_pct": {"official": [91.7, 92.8], "v31": [93.9], "v33": [94.5, 96.7]},
+      "motor_reversal_180pairs_pct": {"official": [37.8, 36.7], "v31": [43.9], "v33": [28.3, 40.0]},
+      "unseen_adverb_speed_ratio": {"official": [1.76, 1.62], "v31": [1.70], "v33": [1.96, 1.67]}
+    },
+    "shared_policy_inference_h200": {
+      "params_M": 25.03,
+      "eager_fp32_ms": 3.073,
+      "compiled_bf16_cudagraph_ms": 0.842,
+      "p95_ms": 0.850,
+      "hz": 1187,
+      "speedup": 3.65
+    },
+    "legacy_loader_audit_disclosure": {
+      "affected_transitions": 458142,
+      "total_transitions": 3072000,
+      "pct": 14.9,
+      "shared_identically_across_arms": true
+    }
+  }
+}
