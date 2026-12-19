@@ -1,4 +1,4 @@
-# SP-SDL: Fixing High-Dimensional & LayerNorm Collapse in SADL World Models
+# SP-SDL: A Faster 1-Line Upgrade to SADL + Unreleased 3D Embodied Arm Reproduction (LIBERO-40)
 
 <p align="center">
   <a href="paper/SP-SDL_preprint.pdf"><img src="https://img.shields.io/badge/Preprint-20%20Pages%20PDF-b31b1b.svg" alt="Preprint"></a>
@@ -16,7 +16,7 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-> **TL;DR** — **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) fixed BatchNorm JEPA collapse, **but breaks on LayerNorm & high-dimensional small batches ($N \le d_H + d_Z$)**. **SP-SDL** fixes it with **1 line of code**, **0 extra parameters**, and **faster training (`105.9%–110.6%`)** — plus we **open-sourced a clean-room 3D language-conditioned `LIBERO-40` robot manipulation suite** that SADL never released.
+> **Two Core Contributions** — **(1) Better & Faster Algorithm**: **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) breaks on LayerNorm & high-dim small batches ($N \le d_H + d_Z$); **SP-SDL** fixes and **surpasses unmodified `zju3dv/SADL` in 1 line** with **0 extra parameters** and **`105.9%–110.6%` faster training** (**`+16.33 pp`** 4-task planning, **`5.08×`** PushT-LN, **`+2.17 R²`** high-dim). **(2) Open 3D Embodied Arm**: First complete clean-room open-source reproduction & evaluation of the **unreleased 3D language-conditioned `LIBERO-40` robotic manipulation world model** (**`55.83%`** $R=2$, **`96.7%`** antonym reversal, **`1.96×`** speed control, **`0.842 ms / 1,187 Hz`**).
 
 ---
 

@@ -1,4 +1,4 @@
-# SP-SDL：1 行代码修复 SADL 世界模型的高维与 LayerNorm 坍缩
+# SP-SDL：1 行代码反超 SADL + 未开源 3D 具身机械臂（LIBERO-40）完整复现开源
 
 <p align="center">
   <a href="paper/SP-SDL_preprint.pdf"><img src="https://img.shields.io/badge/Preprint-20%20Pages%20PDF-b31b1b.svg" alt="20页预印本 PDF"></a>
@@ -16,7 +16,7 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-> **一句话核心**：官方 **SADL**（[arXiv:2611.21596](https://arxiv.org/abs/2611.21596)）解决了 BatchNorm 下的 JEPA 坍缩，**但在现代 Transformer 常态（LayerNorm + 高维小批次 $N \le d_H + d_Z$）下会数学崩盘**。**SP-SDL** 用 **1 行代码、0 额外参数**彻底修复，训练速度反超官方至 **`105.9%–110.6%`**，并**完整洁净室开源了原论文未开源的 3D 语言条件 `LIBERO-40` 具身机械臂操作套件**。
+> **两大核心成果** —— **① 更优更快的新一代算法**：官方 **SADL**（[arXiv:2611.21596](https://arxiv.org/abs/2611.21596)）在 LayerNorm 与高维小批次（$N \le d_H + d_Z$）下数学崩盘；**SP-SDL** 以 **1 行代码、0 额外参数、更快训练速度（`105.9%–110.6%`）** 正面反超未改一行的 `zju3dv/SADL`（四任务规划 **`+16.33 pp`**、PushT-LN **`5.08×`**、高维 **`+2.17 R²`**）。**② 未开源 3D 具身机械臂完整复现开源**：首次洁净室完整复现并开源原论文未公开的 **3D 语言条件 `LIBERO-40` 具身机械臂世界模型与闭环评测结果**（$R=2$ **`55.83%`**、反义词反转 **`96.7%`**、零样本调速 **`1.96×`**、编译推理 **`0.842 ms / 1,187 Hz`**）。
 
 ---
 

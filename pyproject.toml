@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "sp-sdl"
 version = "3.3.0"
-description = "SP-SDL: Cross-Fitted Forward Spectral Supply-Demand Regularization for High-Dimensional and LayerNorm World Models"
+description = "SP-SDL: A faster 1-line upgrade surpassing SADL world models + open clean-room 3D LIBERO-40 embodied robotic manipulation reproduction"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [

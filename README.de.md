@@ -1,4 +1,4 @@
-# SP-SDL: Hochdimensions- & LayerNorm-Kollaps in SADL-Weltmodellen in 1 Zeile beheben
+# SP-SDL: Schnelleres 1-Zeilen-Upgrade über SADL + Open-Source-Reproduktion des unveröffentlichten 3D-Roboterarms (LIBERO-40)
 
 <p align="center">
   <a href="paper/SP-SDL_preprint.pdf"><img src="https://img.shields.io/badge/Preprint-20%20Pages%20PDF-b31b1b.svg" alt="Preprint PDF"></a>
@@ -16,7 +16,7 @@
   <b>Deutsch</b>
 </p>
 
-> **TL;DR** — **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) löste den BatchNorm-JEPA-Kollaps, **bricht jedoch bei LayerNorm und hochdimensionalen Kleinbatches ($N \le d_H + d_Z$) mathematisch zusammen**. **SP-SDL** behebt dies in **1 Zeile Code** mit **0 zusätzlichen Parametern** und **höherem Trainingstempo (`105.9%–110.6%`)** — zusätzlich veröffentlichen wir eine **offene Clean-Room-Reproduktion der unveröffentlichten sprachkonditionierten 3D-Robotiksuite `LIBERO-40`**.
+> **Zwei Kernbeiträge** — **(1) Besserer & schnellerer Algorithmus**: **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) versagt bei LayerNorm und hochdimensionalen Kleinbatches ($N \le d_H + d_Z$); **SP-SDL** übertrifft unverändertes `zju3dv/SADL` **in 1 Zeile Code** mit **0 Zusatzparametern** und **`105.9%–110.6%` schnellerem Training** (**`+16.33 pp`** 4-Task-Planung, **`5.08×`** PushT-LN, **`+2.17 R²`** Hochdim.). **(2) Offener 3D-Roboterarm**: Erste vollständige Open-Source-Reproduktion & Evaluation des **unveröffentlichten sprachkonditionierten 3D-`LIBERO-40`-Roboter-Weltmodells** (**`55.83%`** $R=2$, **`96.7%`** Antonym-Umkehr, **`1.96×`** Tempo, **`0.842 ms / 1,187 Hz`**).
 
 ---
 

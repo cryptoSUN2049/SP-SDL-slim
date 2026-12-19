@@ -1,4 +1,4 @@
-# SP-SDL: 1줄 코드로 해결하는 SADL 월드 모델의 고차원·LayerNorm 붕괴
+# SP-SDL: 1줄 코드로 SADL을 능가하는 고속 업그레이드 + 미공개 3D 로봇 팔(LIBERO-40) 완전 재현 오픈소스
 
 <p align="center">
   <a href="paper/SP-SDL_preprint.pdf"><img src="https://img.shields.io/badge/Preprint-20%20Pages%20PDF-b31b1b.svg" alt="프리프린트 PDF"></a>
@@ -16,7 +16,7 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-> **핵심 요약 (TL;DR)** — **SADL**([arXiv:2611.21596](https://arxiv.org/abs/2611.21596))은 BatchNorm JEPA 붕괴를 해결했지만, **LayerNorm 및 고차원 소배치($N \le d_H + d_Z$)에서 수학적으로 붕괴합니다**. **SP-SDL**은 **1줄 코드·추가 파라미터 0개**로 이를 해결하면서 **더 빠른 학습 속도(`105.9%–110.6%`)**를 달성했고, SADL이 공개하지 않은 **3D 언어 조건부 `LIBERO-40` 로봇 조작 파이프라인을 완전 클린룸 오픈소스로 공개**했습니다.
+> **2대 핵심 성과** — **① 더 우수하고 빠른 알고리즘**: 공식 **SADL**([arXiv:2611.21596](https://arxiv.org/abs/2611.21596))은 LayerNorm 및 고차원 소배치($N \le d_H + d_Z$)에서 붕괴하지만, **SP-SDL**은 **1줄 코드·추가 파라미터 0개·`105.9%–110.6%` 더 빠른 학습**으로 무수정 `zju3dv/SADL`을 능가합니다(4태스크 플래닝 **`+16.33 pp`**, PushT-LN **`5.08×`**, 고차원 **`+2.17 R²`**). **② 미공개 3D 로봇 팔 완전 재현 오픈소스**: SADL이 공개하지 않은 **3D 언어 조건부 `LIBERO-40` 로봇 조작 월드 모델 및 폐루프 검증 결과**를 최초로 완전 클린룸 공개합니다($R=2$ **`55.83%`**, 반의어 반전 **`96.7%`**, 속도 조절 **`1.96×`**, 추론 **`0.842 ms / 1,187 Hz`**).
 
 ---
 

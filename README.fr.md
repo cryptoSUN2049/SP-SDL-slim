@@ -1,4 +1,4 @@
-# SP-SDL : Corriger en 1 ligne l'effondrement haute dimension et LayerNorm de SADL
+# SP-SDL : Mise à niveau rapide en 1 ligne surpassant SADL + Reproduction open-source du bras robotique 3D non publié (LIBERO-40)
 
 <p align="center">
   <a href="paper/SP-SDL_preprint.pdf"><img src="https://img.shields.io/badge/Preprint-20%20Pages%20PDF-b31b1b.svg" alt="Prépublication PDF"></a>
@@ -16,7 +16,7 @@
   <a href="README.de.md">Deutsch</a>
 </p>
 
-> **En bref (TL;DR)** — **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) a résolu l'effondrement JEPA sous BatchNorm, **mais échoue sous LayerNorm et petits lots haute dimension ($N \le d_H + d_Z$)**. **SP-SDL** corrige le problème en **1 ligne de code**, avec **0 paramètre supplémentaire** et **un entraînement plus rapide (`105.9%–110.6%`)** — et nous publions en open source **une reproduction complète de la suite robotique 3D `LIBERO-40` conditionnée par le langage**, jamais publiée par SADL.
+> **Deux contributions clés** — **(1) Algorithme supérieur et plus rapide** : **SADL** ([arXiv:2611.21596](https://arxiv.org/abs/2611.21596)) échoue sous LayerNorm et petits lots haute dimension ($N \le d_H + d_Z$) ; **SP-SDL** le corrige et **surpasse `zju3dv/SADL` non modifié en 1 ligne**, avec **0 paramètre ajouté** et **un entraînement `105.9%–110.6%` plus rapide** (**`+16.33 pp`** planification 4 tâches, **`5.08×`** PushT-LN, **`+2.17 R²`** haute dim.). **(2) Bras robotique 3D ouvert** : Première reproduction complète en open source du **modèle du monde robotique 3D `LIBERO-40` conditionné par le langage (non publié par SADL)** (**`55.83%`** $R=2$, **`96.7%`** inversion d'antonymes, **`1.96×`** tempo, **`0.842 ms / 1,187 Hz`**).
 
 ---
 
