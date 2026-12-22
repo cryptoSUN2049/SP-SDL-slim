@@ -69,7 +69,7 @@
 \author{
   \textbf{Yipeng Cheng}\thanks{ORCID: \href{https://orcid.org/0009-0005-8905-9723}{0009-0005-8905-9723}.}\\
   Independent Researcher\\[0.25em]
-  \footnotesize Code, 1-Line Plugin, Clean-Room LIBERO-40 Reproduction \& Audit Data: \url{https://github.com/cryptoSUN2049/SP-SDL}
+  \footnotesize Code, 1-Line Plugin, Clean-Room LIBERO-40 Reproduction \& Audit Data: \url{https://github.com/cryptoSUN2049/SP-SDL-slim}
 }
 \date{\small December 2026}
 
@@ -82,7 +82,7 @@
 \noindent
 Supply And Demand Loss (SADL)~\cite{sadl2026} prevents representation collapse in Joint-Embedding Predictive Architectures (JEPAs) without trainable parameters under BatchNorm (BN) and large batches. However, auditing SADL on modern Transformer world models exposes five structural defects: (i) in-sample CCA saturates whenever $N \le d_H + d_Z$, losing paired-vs.-shuffled discriminability and collapsing high-dimensional transmission to $R^2 = -1.1959$; (ii) LayerNorm (LN) mean shifts, spike deadzones, and $100\times$ outlier channels cut capacity by $92.4\%$ and collapse \textsc{PushT-LN} from $81.33\%$ to $13.00\%$; (iii) cross-currency demand mixing locks the gate open ($p_{\mathrm{act}} = 100\%$) alongside a $17,000\times$ near-collapse gradient cliff; (iv) permutation invariance ranks white noise above dynamics; and (v) reverse cross-fitting ($Z \to H$) introduces a live denominator $\ld(H_w)$ that caps BN rank and drops speed to $74\%$.
 
-We introduce \textbf{SP-SDL}, a zero-parameter, one-line drop-in upgrade combining causal forward cross-fitting $H \to \sg(Z)$ inside a detached OAS-whitened target space with constant denominator $\ld(Z_w)$, Gibbs and centered LN demand calibration, one-sided outlier capping, exact primal/Woodbury duality ($<10^{-12}$ FP64 parity), and zero-sync \texttt{cholesky\_ex} execution. Across L1--L4 benchmarks, SP-SDL recovers $+2.17~R^2$ in 24-seed high-dim tests (6/6 won), lifts unmodified upstream \texttt{zju3dv/SADL} 4-task \textsc{LeWM} planning by $+16.33$~pp ($75.83\%$ vs.\ $59.50\%$, 1,200 ep/arm), improves \textsc{PushT-BN} ($+4.67$~pp) and \textsc{PushT-LN} ($4.64\times$--$5.08\times$), wins LN vision SSL at $105.9\%$--$110.6\%$ training throughput, and transfers to our open clean-room reproduction of unreleased 3D \textsc{LIBERO-40} manipulation (3,600 closed-loop episodes, $0.842$~ms compiled inference). All limitations and audit logs are released at \url{https://github.com/cryptoSUN2049/SP-SDL}.
+We introduce \textbf{SP-SDL}, a zero-parameter, one-line drop-in upgrade combining causal forward cross-fitting $H \to \sg(Z)$ inside a detached OAS-whitened target space with constant denominator $\ld(Z_w)$, Gibbs and centered LN demand calibration, one-sided outlier capping, exact primal/Woodbury duality ($<10^{-12}$ FP64 parity), and zero-sync \texttt{cholesky\_ex} execution. Across L1--L4 benchmarks, SP-SDL recovers $+2.17~R^2$ in 24-seed high-dim tests (6/6 won), lifts unmodified upstream \texttt{zju3dv/SADL} 4-task \textsc{LeWM} planning by $+16.33$~pp ($75.83\%$ vs.\ $59.50\%$, 1,200 ep/arm), improves \textsc{PushT-BN} ($+4.67$~pp) and \textsc{PushT-LN} ($4.64\times$--$5.08\times$), wins LN vision SSL at $105.9\%$--$110.6\%$ training throughput, and transfers to our open clean-room reproduction of unreleased 3D \textsc{LIBERO-40} manipulation (3,600 closed-loop episodes, $0.842$~ms compiled inference). All limitations and audit summaries are released at \url{https://github.com/cryptoSUN2049/SP-SDL-slim}.
 \end{abstract}
 
 % ============================================================================
@@ -655,7 +655,7 @@ To uphold strict anti-selective-reporting standards, we highlight five explicit 
 \end{enumerate}
 
 \paragraph{Reproducibility Statement.}
-Complete source code, 1-line upstream \texttt{zju3dv/SADL} plugin, clean-room 3D \textsc{LIBERO-40} world model and evaluators, 55-test mathematical \texttt{pytest} suite, 3-second CPU/GPU theorem verification script, and SHA-256-indexed H200 receipts (515 raw G1--G4 JSON/log files plus the 2,400-episode 10-model CSV/JSON audit logs) are released under Apache-2.0 at \url{https://github.com/cryptoSUN2049/SP-SDL} (exact anchors in Appendix~\ref{app:hyper}).
+Complete source code, 1-line upstream \texttt{zju3dv/SADL} plugin, clean-room 3D \textsc{LIBERO-40} world model and evaluators, 51-test mathematical \texttt{pytest} suite, 3-second CPU/GPU theorem verification script, and SHA-256-verified benchmark summaries (\texttt{receipts/\allowbreak FREEZE-v3.1.json} and \texttt{receipts/\allowbreak BENCHMARK\_\allowbreak SUMMARY.json}) are released under Apache-2.0 at \url{https://github.com/cryptoSUN2049/SP-SDL-slim} (exact anchors in Appendix~\ref{app:hyper}).
 
 % ============================================================================
 \section{Conclusion}
@@ -887,10 +887,10 @@ Single-Task Official Arm & Seed 0 & Seed 1 & Seed 42 & Mean $\pm$ Std & Wins / 3
 % ============================================================================
 
 \paragraph{Default Hyperparameters and Version Mapping.}
-In the accompanying repository (\url{https://github.com/cryptoSUN2049/SP-SDL}), \textsc{SP-SDL-Rev} corresponds to frozen release tag \texttt{v3.1} and causal forward \textsc{SP-SDL} corresponds to flagship tag \texttt{v3.3}. Both variants share $\gamma = 9.0$ (\texttt{snr}), $\alpha = 0.5$ (\texttt{demand\_alpha}), $\tau = 0.003$ (\texttt{log\_tau}), $\tau_{\mathrm{tr}} = 0.08$ (\texttt{tr\_log\_tau}), \texttt{ln\_\allowbreak demand\_\allowbreak corr} $= \texttt{True}$, and zero extra loss terms (\texttt{pred\_weight} $= 0.0$). \textsc{SP-SDL-Rev} uses $\lambda_{\mathrm{floor}} = 10^{-2}$ and $\alpha_{\min} = 0.10$; \textsc{SP-SDL} uses $\lambda_{\mathrm{floor}} = 10^{-3}$ and $\alpha_{\min} = 0.35$. Upstream control benchmarks run directly against unmodified \texttt{zju3dv/SADL@dc19e236}.
+In the accompanying repository (\url{https://github.com/cryptoSUN2049/SP-SDL-slim}), \textsc{SP-SDL-Rev} corresponds to frozen release tag \texttt{v3.1} and causal forward \textsc{SP-SDL} corresponds to flagship tag \texttt{v3.3}. Both variants share $\gamma = 9.0$ (\texttt{snr}), $\alpha = 0.5$ (\texttt{demand\_alpha}), $\tau = 0.003$ (\texttt{log\_tau}), $\tau_{\mathrm{tr}} = 0.08$ (\texttt{tr\_log\_tau}), \texttt{ln\_\allowbreak demand\_\allowbreak corr} $= \texttt{True}$, and zero extra loss terms (\texttt{pred\_weight} $= 0.0$). \textsc{SP-SDL-Rev} uses $\lambda_{\mathrm{floor}} = 10^{-2}$ and $\alpha_{\min} = 0.10$; \textsc{SP-SDL} uses $\lambda_{\mathrm{floor}} = 10^{-3}$ and $\alpha_{\min} = 0.35$. Upstream control benchmarks run directly against unmodified \texttt{zju3dv/SADL@dc19e236}.
 
 \paragraph{Receipt Integrity.}
-All 515 raw H200 JSON and evaluation log files across L1--L4 are indexed by SHA-256 checksums in \texttt{receipts/MANIFEST\_SHA256.json}, the complete 10-model 2,400-episode \textsc{LIBERO-40} per-episode CSV/JSON logs are archived under \texttt{receipts/libero40\_10model\_2400ep/}, and the six reference \textsc{SP-SDL-Rev} (\texttt{v3.1}) source and test files are checksum-locked in \texttt{receipts/FREEZE-v3.1.json} (6/6 intact).
+All headline L1--L4 H200 benchmark metrics and disclosures are archived in structured form in \texttt{receipts/BENCHMARK\_SUMMARY.json} alongside \texttt{docs/BENCHMARKS.md}, and the six reference \textsc{SP-SDL-Rev} (\texttt{v3.1}) source and test files are checksum-locked by SHA-256 in \texttt{receipts/FREEZE-v3.1.json} (6/6 verified via \texttt{scripts/verify\_integrity.py}).
 
 % ============================================================================
 \section{Negative Results Forensics (LIBERO-40 Locked-Batch Study)}
